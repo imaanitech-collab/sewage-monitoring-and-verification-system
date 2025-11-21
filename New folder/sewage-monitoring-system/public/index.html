@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sewage Monitoring System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="language-selector">
+        <label for="language">Choose Language:</label>
+        <select id="language">
+          <option value="en">English</option>
+          <option value="lg">Luganda</option>
+        </select>
+      </div>
+      <h1 data-translate="title">Sewage Monitoring & Management System</h1>
+      <p data-translate="subtitle">Report sewage problems in your area</p>
+    </header>
+
+    <main>
+      <div id="step1" class="wizard-step active">
+        <h2>Select the type of sewage problem</h2>
+        <div class="problem-cards">
+          <div class="card" data-problem="blocked-drain">
+            <h3>Blocked Drain</h3>
+            <p>Sewage backup from clogged pipes or drains</p>
+          </div>
+          <div class="card" data-problem="overflow">
+            <h3>Sewage Overflow</h3>
+            <p>Sewage spilling out of manholes or drains</p>
+          </div>
+          <div class="card" data-problem="odor">
+            <h3>Foul Odor</h3>
+            <p>Strong sewage smell in the area</p>
+          </div>
+          <div class="card" data-problem="contamination">
+            <h3>Water Contamination</h3>
+            <p>Sewage mixing with drinking water or rivers</p>
+          </div>
+          <div class="card" data-problem="broken-pipe">
+            <h3>Broken Pipe</h3>
+            <p>Visible damage to sewage pipes</p>
+          </div>
+          <div class="card" data-problem="sewage-backup">
+            <h3>Sewage Backup</h3>
+            <p>Sewage backing up into homes or buildings</p>
+          </div>
+          <div class="card" data-problem="manhole-missing">
+            <h3>Missing Manhole Cover</h3>
+            <p>Manhole cover is missing or displaced</p>
+          </div>
+          <div class="card" data-problem="illegal-dumping">
+            <h3>Illegal Dumping</h3>
+            <p>Unauthorized disposal of waste into sewers</p>
+          </div>
+          <div class="card" data-problem="street-flooding">
+            <h3>Street Flooding</h3>
+            <p>Sewage flooding streets or sidewalks</p>
+          </div>
+          <div class="card" data-problem="pump-failure">
+            <h3>Pump Station Failure</h3>
+            <p>Sewage pump station not functioning</p>
+          </div>
+          <div class="card" data-problem="grease-buildup">
+            <h3>Grease Buildup</h3>
+            <p>Excessive grease or fat in sewer lines</p>
+          </div>
+          <div class="card" data-problem="root-intrusion">
+            <h3>Tree Root Intrusion</h3>
+            <p>Tree roots growing into sewer pipes</p>
+          </div>
+          <div class="card" data-problem="aging-infrastructure">
+            <h3>Aging Infrastructure</h3>
+            <p>Old or deteriorating sewer system components</p>
+          </div>
+          <div class="card" data-problem="other">
+            <h3>Other Issue</h3>
+            <p>Any other sewage-related problem</p>
+          </div>
+        </div>
+        <button id="nextToStep2" disabled>Next</button>
+      </div>
+
+      <div id="step2" class="wizard-step">
+        <h2 data-translate="enter-address">Enter Address</h2>
+        <div class="form-group">
+          <label for="address" data-translate="address-label">Address:</label>
+          <input type="text" id="address" name="address" data-translate-placeholder="address-placeholder" placeholder="Enter your address..." required>
+        </div>
+        <button id="backToStep1" data-translate="back">Back</button>
+        <button id="nextToStep3" data-translate="next">Next</button>
+      </div>
+
+      <div id="step3" class="wizard-step">
+        <h2 data-translate="additional-details">Additional Details</h2>
+        <form id="sewageReportForm">
+          <div class="form-group">
+            <label for="description" data-translate="description-label">Additional Details:</label>
+            <textarea id="description" name="description" rows="4" data-translate-placeholder="description-placeholder" placeholder="Please provide more details about the problem..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="method" data-translate="send-via">Send via:</label>
+            <div class="radio-group">
+              <label><input type="radio" name="method" value="sms" checked> <i class="fas fa-sms"></i> <span data-translate="sms">SMS</span></label>
+              <label><input type="radio" name="method" value="whatsapp"> <i class="fab fa-whatsapp"></i> <span data-translate="whatsapp">WhatsApp</span></label>
+            </div>
+          </div>
+
+          <div class="form-group" id="imageGroup" style="display: none;">
+            <label for="image" data-translate="upload-image">Upload Image:</label>
+            <input type="file" id="image" name="image" accept="image/*">
+          </div>
+
+          <button type="submit" id="submitBtn" data-translate="send-report">Send Report</button>
+        </form>
+        <button id="backToStep2" data-translate="back">Back</button>
+      </div>
+
+      <div id="statusMessage"></div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
